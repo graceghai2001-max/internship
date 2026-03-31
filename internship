@@ -1,0 +1,529 @@
+import pandas as pd
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')  # This saves plots without showing them as popups
+
+# # Load CSV file
+base = r"C:\Users\Admin\Downloads\Data Set For Task-20260322T104451Z-1-001 (1)\Data Set For Task"
+
+df_iris      = pd.read_csv(base + r"\1) iris.csv")
+df_stock     = pd.read_csv(base + r"\2) Stock Prices Data Set.csv")
+df_sentiment = pd.read_csv(base + r"\3) Sentiment dataset.csv")
+df_house     = pd.read_csv(base + r"\4) house Prediction Data Set.csv")
+df_churn = pd.read_csv(base + r"\Churn Prdiction Data\churn-bigml-80.csv")
+
+import pandas as pd
+import numpy as np
+
+# # ── Load all datasets ──────────────────────────────────────────
+base = r"C:\Users\Admin\Downloads\Data Set For Task-20260322T104451Z-1-001 (1)\Data Set For Task"
+
+df_iris      = pd.read_csv(base + r"\1) iris.csv")
+df_stock     = pd.read_csv(base + r"\2) Stock Prices Data Set.csv")
+df_sentiment = pd.read_csv(base + r"\3) Sentiment dataset.csv")
+df_house     = pd.read_csv(base + r"\4) house Prediction Data Set.csv")
+df_churn = pd.read_csv(base + r"\Churn Prdiction Data\churn-bigml-80.csv")
+
+
+datasets = {
+    "Iris": df_iris,
+    "Stock Prices": df_stock,
+    "Sentiment": df_sentiment,
+    "House Prediction": df_house,
+    "Churn Prdiction": df_churn
+}
+
+# for name, df in datasets.items():
+#     print(f"\n{'='*50}")
+#     print(f"Dataset: {name}")
+#     print(f"Shape: {df.shape}")
+
+#     # ── Objective 1: Handle Missing Values ──────────────────────
+#     print(f"\nMissing values:\n{df.isnull().sum()}")
+
+#     for col in df.columns:
+#         if df[col].dtype in ["float64", "int64"]:
+#             df[col].fillna(df[col].mean(), inplace=True)
+#         else:
+#             df[col].fillna(df[col].mode()[0], inplace=True)
+
+#     # ── Objective 2: Remove Duplicates ──────────────────────────
+#     before = len(df)
+#     df.drop_duplicates(inplace=True)
+#     print(f"Duplicates removed: {before - len(df)}")
+
+#     # ── Objective 3: Standardize Formats ────────────────────────
+#     for col in df.columns:
+#         if df[col].dtype == "object":
+#             df[col] = df[col].str.strip().str.lower()
+#         if "date" in col.lower():
+#             df[col] = pd.to_datetime(df[col], errors="coerce")
+
+#     print(f"Cleaned shape: {df.shape}")
+#     print(df.head(3))
+
+
+#     import matplotlib.pyplot as plt
+# import seaborn as sns
+
+# for name, df in datasets.items():
+#     print(f"\n{'='*50}")
+#     print(f"Dataset: {name}")
+    
+#     # ── Objective 1: Summary Statistics ─────────────────────────
+#     print("\nMean:\n", df.mean(numeric_only=True))
+#     print("\nMedian:\n", df.median(numeric_only=True))
+#     mode_result = df.mode(numeric_only=True)
+# if not mode_result.empty:
+#     print("\nMode:\n", mode_result.iloc[0])
+# else:
+#     print("\nMode: No numeric columns found")
+    
+#     print("\nStandard Deviation:\n", df.std(numeric_only=True))
+
+#     # Get only numeric columns
+#     numeric_cols = df.select_dtypes(include="number").columns.tolist()
+
+#     # ── Objective 2: Visualize Distributions ────────────────────
+#     for col in numeric_cols:
+
+#         fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+#         fig.suptitle(f"{name} - {col}", fontsize=14)
+
+#         # Histogram
+#         axes[0].hist(df[col].dropna(), bins=30, color="steelblue", edgecolor="black")
+#         axes[0].set_title("Histogram")
+#         axes[0].set_xlabel(col)
+
+#         # Boxplot
+#         axes[1].boxplot(df[col].dropna())
+#         axes[1].set_title("Boxplot")
+#         axes[1].set_ylabel(col)
+
+#         plt.tight_layout()
+#         plt.show()
+
+#     # Scatter plot (first 2 numeric columns)
+#     if len(numeric_cols) >= 2:
+#         plt.figure(figsize=(8, 5))
+#         plt.scatter(df[numeric_cols[0]], df[numeric_cols[1]], alpha=0.5, color="coral")
+#         plt.xlabel(numeric_cols[0])
+#         plt.ylabel(numeric_cols[1])
+#         plt.title(f"{name} - Scatter Plot")
+#         plt.tight_layout()
+#         plt.show()
+
+#     # ── Objective 3: Correlation Between Numeric Features ───────
+#     if len(numeric_cols) >= 2:
+#         plt.figure(figsize=(10, 6))
+#         corr = df[numeric_cols].corr()
+#         sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm", linewidths=0.5)
+#         plt.title(f"{name} - Correlation Heatmap")
+#         plt.tight_layout()
+#         plt.show()
+
+
+#         import matplotlib.pyplot as plt
+# import seaborn as sns
+# import os
+
+# # Folder to save plots
+# output_folder = r"C:\Users\Admin\Downloads\plots"
+# os.makedirs(output_folder, exist_ok=True)
+
+# for name, df in datasets.items():
+#     numeric_cols = df.select_dtypes(include="number").columns.tolist()
+    
+#     if len(numeric_cols) < 2:
+#         continue
+
+#     col1 = numeric_cols[0]
+#     col2 = numeric_cols[1]
+
+#     # ── Objective 1a: Bar Plot ───────────────────────────────────
+#     plt.figure(figsize=(10, 5))
+#     df[col1].value_counts().head(10).plot(kind="bar", color="steelblue", edgecolor="black")
+#     plt.title(f"{name} - Bar Plot ({col1})")
+#     plt.xlabel(col1)
+#     plt.ylabel("Count")
+#     plt.legend([col1])
+#     plt.tight_layout()
+#     plt.savefig(f"{output_folder}\\{name}_barplot.png", dpi=150)
+#     plt.show()
+
+#     # ── Objective 1b: Line Chart ─────────────────────────────────
+#     plt.figure(figsize=(10, 5))
+#     plt.plot(df[col1].reset_index(drop=True), color="green", label=col1)
+#     plt.title(f"{name} - Line Chart ({col1})")
+#     plt.xlabel("Index")
+#     plt.ylabel(col1)
+#     plt.legend()
+#     plt.tight_layout()
+#     plt.savefig(f"{output_folder}\\{name}_linechart.png", dpi=150)
+#     plt.show()
+
+#     # ── Objective 1c: Scatter Plot ───────────────────────────────
+#     plt.figure(figsize=(8, 5))
+#     plt.scatter(df[col1], df[col2], alpha=0.6, color="coral", edgecolors="black", linewidths=0.4)
+#     plt.title(f"{name} - Scatter Plot")
+#     plt.xlabel(col1)
+#     plt.ylabel(col2)
+#     plt.legend([f"{col1} vs {col2}"])
+#     plt.tight_layout()
+#     plt.savefig(f"{output_folder}\\{name}_scatterplot.png", dpi=150)
+#     plt.show()
+# print(f"\nAll plots saved to: {output_folder}")
+
+# from sklearn.linear_model import LinearRegression
+# from sklearn.model_selection import train_test_split
+# from sklearn.metrics import mean_squared_error, r2_score
+# import matplotlib.pyplot as plt
+# import numpy as np
+
+# # ── Use House Prediction dataset ────────────────────────────────
+# print(df_house.columns.tolist()) 
+
+# # ── Load house data with correct column names ────────────────────
+
+# df_house = pd.read_csv(
+#     base + r"\4) house Prediction Data Set.csv",
+#     sep='\s+',          # handles multiple spaces
+#     header=None,
+#     names=["CRIM","ZN","INDUS","CHAS","NOX","RM","AGE","DIS","RAD","TAX","PTRATIO","B","LSTAT","MEDV"]
+# )
+
+# # Clean
+# df_house = df_house.apply(pd.to_numeric, errors="coerce")
+# df_house.replace([np.inf, -np.inf], np.nan, inplace=True)
+# df_house.dropna(inplace=True)
+
+# print(f"House data shape: {df_house.shape}")
+# print(df_house.head())
+
+# # ── Step 1: Define Features (X) and Target (y) ──────────────────
+# X = df_house[["RM", "LSTAT", "PTRATIO"]]
+# y = df_house["MEDV"]
+
+
+
+
+# # ── Step 2: Split into Training and Testing Sets ─────────────────
+# X_train, X_test, y_train, y_test = train_test_split(
+#     X, y, test_size=0.2, random_state=42
+# )
+# print(f"Training samples: {len(X_train)}, Testing samples: {len(X_test)}")
+
+# # ── Step 3: Fit Linear Regression Model ─────────────────────────
+# model = LinearRegression()
+# model.fit(X_train, y_train)
+
+# # ── Step 4: Interpret Coefficients ──────────────────────────────
+# print("\nModel Coefficients:")
+# for col, coef in zip(X.columns, model.coef_):
+#     print(f"  {col}: {coef:.4f}")
+# print(f"  Intercept: {model.intercept_:.4f}")
+
+# # ── Step 5: Evaluate the Model ───────────────────────────────────
+# y_pred = model.predict(X_test)
+
+# mse  = mean_squared_error(y_test, y_pred)
+# rmse = np.sqrt(mse)
+# r2   = r2_score(y_test, y_pred)
+
+# print(f"\nModel Evaluation:")
+# print(f"  MSE  : {mse:.2f}")
+# print(f"  RMSE : {rmse:.2f}")
+# print(f"  R²   : {r2:.4f}")
+
+# # ── Step 6: Visualize Actual vs Predicted ───────────────────────
+# plt.figure(figsize=(8, 5))
+# plt.scatter(y_test, y_pred, alpha=0.5, color="steelblue", edgecolors="black", linewidths=0.3)
+# plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], "r--", label="Perfect Fit")
+# plt.xlabel("Actual Price")
+# plt.ylabel("Predicted Price")
+# plt.title("House Price - Actual vs Predicted")
+# plt.legend()
+# plt.tight_layout()
+# plt.savefig(r"C:\Users\Admin\Downloads\plots\regression_plot.png", dpi=150)
+# print("\nRegression plot saved!")
+
+import statsmodels.api as sm
+from statsmodels.tsa.seasonal import seasonal_decompose
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+from statsmodels.tsa.seasonal import seasonal_decompose
+
+
+print(df_stock.columns.tolist())  # check column names first
+print(df_stock.head())
+
+# ── Step 1: Filter one stock symbol & prepare time series ────────
+df_ts = df_stock[df_stock['symbol'] == 'AAPL'].copy()
+df_ts['date'] = pd.to_datetime(df_ts['date'])
+df_ts = df_ts.sort_values('date')
+df_ts.set_index('date', inplace=True)
+
+# ── Step 2: Plot Time-Series ──────────────────────────────────────
+plt.figure(figsize=(12, 5))
+plt.plot(df_ts['close'], color='steelblue')
+plt.title('AAPL Stock - Close Price Over Time')
+plt.xlabel('Date')
+plt.ylabel('Close Price')
+plt.tight_layout()
+plt.savefig(r"C:\Users\Admin\Downloads\plots\timeseries_plot.png", dpi=150)
+
+# ── Step 3: Decompose into Trend, Seasonality & Residuals ────────
+decomposition = seasonal_decompose(df_ts['close'], model='additive', period=30)
+
+fig, axes = plt.subplots(4, 1, figsize=(12, 10))
+decomposition.observed.plot(ax=axes[0], title='Observed')
+decomposition.trend.plot(ax=axes[1], title='Trend')
+decomposition.seasonal.plot(ax=axes[2], title='Seasonality')
+decomposition.resid.plot(ax=axes[3], title='Residuals')
+plt.tight_layout()
+plt.savefig(r"C:\Users\Admin\Downloads\plots\decomposition_plot.png", dpi=150)
+
+# ── Step 4: Moving Average Smoothing ─────────────────────────────
+df_ts['MA_7']  = df_ts['close'].rolling(window=7).mean()
+df_ts['MA_30'] = df_ts['close'].rolling(window=30).mean()
+
+plt.figure(figsize=(12, 5))
+plt.plot(df_ts['close'], label='Original',  color='steelblue', alpha=0.5)
+plt.plot(df_ts['MA_7'],  label='7-Day MA',  color='orange')
+plt.plot(df_ts['MA_30'], label='30-Day MA', color='red')
+plt.title('AAPL - Moving Average Smoothing')
+plt.xlabel('Date')
+plt.ylabel('Price')
+plt.legend()
+plt.tight_layout()
+plt.savefig(r"C:\Users\Admin\Downloads\plots\moving_average_plot.png", dpi=150)
+print("Time series plots saved!")
+
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+# ── Step 1: Standardize the dataset ──────────────────────────────
+features = df_iris.select_dtypes(include='number')
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(features)
+
+# ── Step 2: Elbow Method ──────────────────────────────────────────
+inertia = []
+for k in range(1, 11):
+    kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
+    kmeans.fit(X_scaled)
+    inertia.append(kmeans.inertia_)
+
+plt.figure(figsize=(8, 5))
+plt.plot(range(1, 11), inertia, marker='o', color='steelblue')
+plt.title('Elbow Method - Optimal K')
+plt.xlabel('Number of Clusters (K)')
+plt.ylabel('Inertia')
+plt.tight_layout()
+plt.savefig(r"C:\Users\Admin\Downloads\plots\elbow_plot.png", dpi=150)
+
+# ── Step 3: Apply K-Means with K=3 ───────────────────────────────
+kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+df_iris['Cluster'] = kmeans.fit_predict(X_scaled)
+print(f"Cluster counts:\n{df_iris['Cluster'].value_counts()}")
+
+# ── Step 4: 2D Scatter Plot ───────────────────────────────────────
+col1 = features.columns[0]
+col2 = features.columns[1]
+
+plt.figure(figsize=(8, 6))
+for cluster, color in zip(range(3), ['red', 'green', 'blue']):
+    subset = df_iris[df_iris['Cluster'] == cluster]
+    plt.scatter(subset[col1], subset[col2], label=f'Cluster {cluster}',
+                color=color, alpha=0.6, edgecolors='black', linewidths=0.3)
+
+plt.title('K-Means Clustering - Iris Dataset')
+plt.xlabel(col1)
+plt.ylabel(col2)
+plt.legend()
+plt.tight_layout()
+plt.savefig(r"C:\Users\Admin\Downloads\plots\kmeans_clusters.png", dpi=150)
+print("Clustering plots saved!")
+
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report
+
+
+base = r"C:\Users\Admin\Downloads\Data Set For Task-20260322T104451Z-1-001 (1)\Data Set For Task"
+df_churn = pd.read_csv(base + r"\Churn Prdiction Data\churn-bigml-80.csv")
+print(df_churn.columns.tolist())
+print(df_churn.head())
+print(df_churn.dtypes)
+
+
+# ── Step 1: Preprocess ────────────────────────────────────────────
+le = LabelEncoder()
+for col in df_churn.select_dtypes(include='object').columns:
+    df_churn[col] = le.fit_transform(df_churn[col].astype(str))
+
+# Convert bool Churn to int
+df_churn['Churn'] = df_churn['Churn'].astype(int)
+df_churn.dropna(inplace=True)
+
+# Define features and target
+X = df_churn.drop(columns=['Churn'])
+y = df_churn['Churn']
+
+# Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Split
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled, y, test_size=0.2, random_state=42
+)
+print(f"Train: {len(X_train)}, Test: {len(X_test)}")
+
+# ── Step 2: Train 3 Models ────────────────────────────────────────
+models = {
+    "Decision Tree":       DecisionTreeClassifier(random_state=42),
+    "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
+    "Random Forest":       RandomForestClassifier(random_state=42)
+}
+
+results = {}
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    results[name] = {
+        "Accuracy":  accuracy_score(y_test, y_pred),
+        "Precision": precision_score(y_test, y_pred, average='weighted', zero_division=0),
+        "Recall":    recall_score(y_test, y_pred, average='weighted', zero_division=0),
+        "F1-Score":  f1_score(y_test, y_pred, average='weighted', zero_division=0)
+    }
+    print(f"\n{name}:\n{classification_report(y_test, y_pred, zero_division=0)}")
+
+# ── Step 3: Compare Results ───────────────────────────────────────
+results_df = pd.DataFrame(results).T
+print("\nModel Comparison:")
+print(results_df)
+
+# ── Step 4: Hyperparameter Tuning on Random Forest ───────────────
+param_grid = {
+    'n_estimators': [50, 100],
+    'max_depth': [3, 5, None],
+    'min_samples_split': [2, 5]
+}
+
+grid_search = GridSearchCV(
+    RandomForestClassifier(random_state=42),
+    param_grid, cv=3, scoring='f1_weighted', n_jobs=-1
+)
+grid_search.fit(X_train, y_train)
+
+print(f"\nBest Parameters: {grid_search.best_params_}")
+y_best = grid_search.best_estimator_.predict(X_test)
+print(f"Tuned F1-Score: {f1_score(y_test, y_best, average='weighted'):.4f}")
+print("Classification task complete!")
+
+# ── Export cleaned datasets to CSV ───────────────────────────────
+output = r"C:\Users\Admin\Downloads\cleaned_data"
+import os
+os.makedirs(output, exist_ok=True)
+
+df_iris.to_csv(output + r"\iris_cleaned.csv", index=False)
+df_stock.to_csv(output + r"\stock_cleaned.csv", index=False)
+df_sentiment.to_csv(output + r"\sentiment_cleaned.csv", index=False)
+df_house.to_csv(output + r"\house_cleaned.csv", index=False)
+df_churn.to_csv(output + r"\churn_cleaned.csv", index=False)
+
+print("All cleaned files saved to:", output)
+
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import WordNetLemmatizer
+from textblob import TextBlob
+from wordcloud import WordCloud
+import string
+
+# Download required nltk data
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('punkt_tab')
+
+# ── Check sentiment dataset columns ──────────────────────────────
+print(df_sentiment.columns.tolist())
+print(df_sentiment.head())
+
+
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from textblob import TextBlob
+from wordcloud import WordCloud
+import string
+
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('punkt_tab')
+
+# ── Step 1: Preprocess Text ───────────────────────────────────────
+text_col = 'Text'  # ← correct column name from your data
+
+stop_words = set(stopwords.words('english'))
+
+def preprocess(text):
+    text = str(text).lower()
+    tokens = word_tokenize(text)
+    # Remove stopwords and punctuation (no lemmatization - avoids wordnet)
+    tokens = [t for t in tokens if t not in stop_words and t not in string.punctuation]
+    return ' '.join(tokens)
+
+df_sentiment['cleaned_text'] = df_sentiment[text_col].apply(preprocess)
+print("Sample cleaned text:")
+print(df_sentiment['cleaned_text'].head())
+
+# ── Step 2: Sentiment Analysis ────────────────────────────────────
+def get_sentiment(text):
+    polarity = TextBlob(str(text)).sentiment.polarity
+    if polarity > 0:
+        return 'Positive'
+    elif polarity < 0:
+        return 'Negative'
+    else:
+        return 'Neutral'
+
+df_sentiment['sentiment'] = df_sentiment['cleaned_text'].apply(get_sentiment)
+print("\nSentiment Distribution:")
+print(df_sentiment['sentiment'].value_counts())
+
+# ── Step 3a: Sentiment Bar Chart ──────────────────────────────────
+plt.figure(figsize=(8, 5))
+df_sentiment['sentiment'].value_counts().plot(
+    kind='bar', color=['green', 'gray', 'red'], edgecolor='black'
+)
+plt.title('Sentiment Distribution')
+plt.xlabel('Sentiment')
+plt.ylabel('Count')
+plt.tight_layout()
+plt.savefig(r"C:\Users\Admin\Downloads\plots\sentiment_distribution.png", dpi=150)
+
+# ── Step 3b: Word Cloud ───────────────────────────────────────────
+all_text = ' '.join(df_sentiment['cleaned_text'].tolist())
+wordcloud = WordCloud(width=800, height=400,
+                      background_color='white',
+                      colormap='viridis',
+                      max_words=100).generate(all_text)
+
+plt.figure(figsize=(12, 6))
+plt.imshow(wordcloud, interpolation='bilinear')
+plt.axis('off')
+plt.title('Word Cloud - Most Frequent Words')
+plt.tight_layout()
+plt.savefig(r"C:\Users\Admin\Downloads\plots\wordcloud.png", dpi=150)
+print("NLP task complete! Plots saved!")
